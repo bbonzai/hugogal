@@ -1,0 +1,14 @@
+services:
+  hugo:
+    # image: hugomods/hugo:latest
+    image: jafee201153/hugo:latest
+    volumes:
+      - .:/src
+    ports:
+      - "1313:1313"
+    # command: server --bind 0.0.0.0 --buildDrafts --watch
+    # command: server --bind 0.0.0.0 --appendPort=false --baseURL http://localhost:8081/
+    command: hugo server --bind 0.0.0.0 --buildDrafts --watch 
+    environment:
+        - HUGO_BASEURL=http://localhost:1313
+

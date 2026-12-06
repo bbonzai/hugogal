@@ -1,0 +1,24 @@
+# Command recommended by the folks who provide `latest`
+
+    docker run --rm -it -v $(pwd):/src -p 1313:1313 jafee201153/hugo:latest 
+
+This puts me in a docker shell, but does not bring up the server.
+
+# How can I get `docker` to bring up a server?
+
+Recommended  by chatGPT: 
+
+    docker run --rm -it -v $(pwd):/src -p 1313:1313 jafee201153/hugo:latest server --bind 0.0.0.0
+
+but it fails with the message:
+
+    docker: 
+    Error response from daemon: 
+    failed to create task for container: 
+    failed to create shim task: OCI runtime create failed: 
+    runc create failed: 
+    unable to start container process: 
+    error during container init: 
+    exec: 
+    "server": executable file not found in $PATH
+    
